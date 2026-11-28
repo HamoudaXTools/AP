@@ -1,0 +1,52 @@
+[package]
+name = "hx-ios-tool"
+version = "1.0.3"
+edition = "2021"
+description = "HX IOS TOOL - Apple iPhone/iPad firmware flashing and restore tool"
+license = "MIT"
+authors = ["Niklas Linz <niklas.linz@mirranet.de>"]
+repository = "https://github.com/LinzN/obsidia"
+homepage = "https://mirranet.de"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls", "rustls-tls-native-roots"] }
+serde = { version = "1", features = ["derive"] }
+sha1 = "0.10"
+hex = "0.4"
+indicatif = "0.17"
+dirs = "5"
+sys-locale = "0.3"
+eframe = "0.37"
+egui_extras = "0.37"
+rfd = "0.18"
+sha2 = "0.10"
+serde_json = "1"
+fs2 = "0.4"
+plist = "1"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+strip = true
+lto = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_Packaging_Appx", "Win32_System_Console", "Win32_System_Power", "Win32_System_Threading"] }
+
+[package.metadata.deb]
+maintainer = "Niklas Linz <niklas.linz@mirranet.de>"
+copyright = "2026, Niklas Linz"
+section = "utils"
+priority = "optional"
+depends = "$auto, libimobiledevice-utils, irecovery, idevicerestore, usbmuxd, ideviceinstaller"
+extended-description = "Flash, update and restore the firmware of iPhones and iPads."
+assets = [
+    ["target/release/hx-ios-tool", "usr/bin/", "755"],
+    ["packaging/linux/hx-ios-tool.desktop", "usr/share/applications/hx-ios-tool.desktop", "644"],
+    ["assets/icon-256.png", "usr/share/icons/hicolor/256x256/apps/hx-ios-tool.png", "644"],
+    ["assets/logo.svg", "usr/share/icons/hicolor/scalable/apps/hx-ios-tool.svg", "644"],
+    ["README.md", "usr/share/doc/hx-ios-tool/README.md", "644"],
+]

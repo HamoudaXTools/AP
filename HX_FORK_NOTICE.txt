@@ -1,0 +1,6 @@
+HX IOS TOOL — Hamouda XTools Edition
+
+This is a branded fork of the original Obsidia project by Niklas Linz / MirraNET.
+The original MIT license and copyright notices are retained in LICENSE and source files.
+This fork changes the product branding, app icon, publisher metadata, and visual theme.
+It is not affiliated with or endorsed by Apple.
