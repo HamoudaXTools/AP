@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=HX IOS TOOL
+GenericName=Apple iPhone & iPad Firmware Tool
+Comment=Flash, update and restore iPhone and iPad firmware - Hamouda XTools
+Exec=hx-ios-tool
+Icon=hx-ios-tool
+Terminal=false
+Categories=Utility;System;
+Keywords=iPhone;iPad;iOS;firmware;restore;ipsw;
